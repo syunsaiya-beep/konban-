@@ -171,7 +171,7 @@ ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px}
    <h2>このアプリについて</h2>
    <ul>
     <li>選んだ食材から、端末の中だけで献立を作ります。外部への送信はありません。</li>
-    <li>分量は約2人分の目安です。人数による増減はできません。</li>
+    <li>献立は、だいたい2人分の目安です。まずは、これでいきましょう。</li>
     <li>食材の保存・加熱・アレルギーへの配慮は、ご自身で確認してください。</li>
    </ul>
   </div>
@@ -180,7 +180,7 @@ ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px}
 <div class="wrap" id="app">
  <header>
   <h1>今晩何にする？</h1>
-  <div class="hero"><span id="heroChar"></span><p class="hbubble">冷蔵庫、ちょっと覗かせてくれ。完璧な献立じゃなくていいんだよ。</p></div>
+  <div class="hero"><span id="heroChar"></span><p class="hbubble">冷蔵庫、ちょっと覗かせてくれ。完璧な献立なんていらんよ。あるもんで、あたたかい晩めし。……それで、上等や。</p></div>
   <p class="lead">冷蔵庫の食材から、3日間の献立がすぐ決まる。全部使い切れなくても大丈夫。</p>
  </header>
 
@@ -584,7 +584,7 @@ function oyaji(o) {
 }
 document.getElementById('heroChar').innerHTML = oyaji({ pose: 'wave' });
 
-const TIPS = ['買う前に、冷蔵庫にも聞いてやれ。','完璧な献立より、今ある一皿だ。','足りないなら、あるもんに働いてもらえ。','頼るのは手抜きじゃない。使い方だよ。','すまん。ちょっと前を通るぞ。'];
+const TIPS = ['買う前に、冷蔵庫にも聞いてやれ。','完璧な献立より、今ある一皿だ。','足りないなら、あるもんに働いてもらえ。','頼るのは手抜きじゃない。使い方だよ。','まずは、これで、いきましょう。','すまん。ちょっと前を通るぞ。'];
 const fx = { mode: 'standard', timer: null, walking: false, cancel: null };
 const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 function schedule(first) {
@@ -644,6 +644,10 @@ document.getElementById('start').addEventListener('click', () => {
 document.getElementById('app').setAttribute('aria-hidden', 'true');
 schedule(true);
 </script>
-
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
+</script>
 </body>
 </html>
