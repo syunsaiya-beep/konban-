@@ -1,9 +1,9 @@
-const CACHE = 'konban-recipe-v4';
-const OLD_CACHES = new Set(['konban-v3']);
+const CACHE = 'konban-recipe-v5';
+const OLD_CACHES = new Set(['konban-v3', 'konban-recipe-v4']);
 const BASE = self.registration.scope;
 const HOME = new URL('index.html', BASE).href;
 const ASSETS = ['./manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
-const MARKER = '<meta name="konban-recipe-revision" content="2026-12-sasami-v4">';
+const MARKER = '<meta name="konban-recipe-revision" content="2026-12-poultry-v5">';
 
 async function verifiedPage() {
   const response = await fetch(HOME, {cache: 'reload'});
